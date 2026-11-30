@@ -3,6 +3,19 @@
     <apiVersion>62.0</apiVersion>
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <assignments>
+        <name>Set_Cold</name>
+        <label>Set Cold</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Rating</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Cold</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
         <name>Set_Hot</name>
         <label>Set Hot</label>
         <locationX>0</locationX>
@@ -20,6 +33,9 @@
         <label>Revenue Check</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Set_Cold</targetReference>
+        </defaultConnector>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
             <name>High_Revenue</name>
@@ -28,7 +44,7 @@
                 <leftValueReference>$Record.AnnualRevenue</leftValueReference>
                 <operator>GreaterThanOrEqualTo</operator>
                 <rightValue>
-                    <numberValue>1000000.0</numberValue>
+                    <numberValue>2000000.0</numberValue>
                 </rightValue>
             </conditions>
             <connector>
